@@ -1,4 +1,4 @@
-# Caso 2: Investigación de Tráfico de Red Sospechoso (Carnage)
+# Caso 3: Investigación de Tráfico de Red Sospechoso
 
 * **Herramientas:** Wireshark, VirusTotal
 * **Resultado:** Verdadero Positivo (Infección de Malware y C2 Confirmados)
