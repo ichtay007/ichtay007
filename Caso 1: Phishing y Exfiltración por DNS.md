@@ -8,7 +8,7 @@
 
 
 ### ¿Qué pasó?
-Un usuario recibió un correo de phishing con un archivo `.zip` adjunto. Al abrirlo, se ejecutó un script de PowerShell que abrió una conexión remota (*Reverse Shell*) hacia el atacante. Desde ahí, el atacante revisó carpetas compartidas internas y sacó archivos usando consultas DNS (`nslookup`).
+Un usuario recibió un correo de phishing con un archivo .zip adjunto. Al abrirlo, se ejecutó un script de PowerShell que abrió una conexión remota (*Reverse Shell*) hacia el atacante. Desde ahí, el atacante revisó carpetas compartidas internas y sacó archivos usando consultas DNS nslookup.
 
 ---
 ### Pasos que seguí en Splunk
@@ -18,7 +18,7 @@ Busqué el remitente y el archivo adjunto en los logs para confirmar si el usuar
 ```spl
 index=* "john@hatmakereurope.xyz" OR "ImportantInvoice-Febrary.zip"
 ```
-* **Lo que encontré:** El correo llegó al usuario `michael.ascot` en el equipo `win-3450` y el archivo fue ejecutado.
+* **Lo que encontré:** El correo llegó al usuario michael.ascot en el equipo win-3450 y el archivo fue ejecutado.
 
 <img width="959" height="301" alt="Captura de pantalla 2026-12-02 192200" src="https://github.com/user-attachments/assets/140d74e0-91c4-4864-85ca-503cf013da62" />
 
@@ -44,7 +44,7 @@ Revisé qué comandos corrió el atacante después de entrar y noté mucho tráf
 ```spl
 index=* host.name="win-3450" process.name="*nslookup.exe"
 ```
-* **Lo que encontré:** Desde la carpeta `C:\Users\michael.ascot\downloads\exfiltration\`, PowerShell ejecutó `nslookup.exe` repetidamente enviando fragmentos de archivos comprimidos codificados en Base64 hacia el dominio `haz4rdw4re[.]io`
+* **Lo que encontré:** Desde la carpeta C:\Users\michael.ascot\downloads\exfiltration\, PowerShell ejecutó nslookup.exe repetidamente enviando fragmentos de archivos comprimidos codificados en Base64 hacia el dominio haz4rdw4re[.]io
 
 <img width="961" height="583" alt="image" src="https://github.com/user-attachments/assets/c9b5c12a-d558-4d5f-b9f7-621fd8d35c7e" />
 <img width="697" height="236" alt="image" src="https://github.com/user-attachments/assets/48f825c9-c596-4000-bc01-0c30a9d37620" />
@@ -53,12 +53,12 @@ index=* host.name="win-3450" process.name="*nslookup.exe"
 ---
 
 ### Indicadores de Compromiso (IoCs)
-* **Equipo / Usuario:** `win-3450` / `michael.ascot`
+* **Equipo / Usuario:** win-3450 / michael.ascot
 * **Remitente Phishing:** john@hatmakereurope[.]xyz
-* **Archivos maliciosos:** `ImportantInvoice-Febrary.zip` / `invioce.pdf.lnk`
+* **Archivos maliciosos:** ImportantInvoice-Febrary.zip / invioce.pdf.lnk
 * **URL de descarga (Payload):** `hxxps://raw.githubusercontent[.]com/besimorhino/powercat/master/powercat.ps1`
-* **Servidor C2 (Reverse Shell):** `2.tcp.ngrok[.]io` (Puerto `19282`)
-* **Dominio de exfiltración DNS:** `haz4rdw4re[.]io`
+* **Servidor C2 (Reverse Shell):** 2.tcp.ngrok[.]io (Puerto 19282)
+* **Dominio de exfiltración DNS:** haz4rdw4re[.]io
 
 
 ### Acciones recomendadas
