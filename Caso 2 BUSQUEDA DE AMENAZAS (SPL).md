@@ -52,7 +52,7 @@ index=win_eventlogs
 ---
 
 ### 3. Detección de persistencia mediante Tareas Programadas
-Revisión de creación de tareas programadas (`schtasks.exe`) para identificar intentos de persistencia en los equipos de Recursos Humanos.
+Revisión de creación de tareas programadas schtasks.exe para identificar intentos de persistencia en los equipos de Recursos Humanos.
 ```splunk
 index=win_eventlogs ProcessName="*schtasks.exe*" 
 ```
